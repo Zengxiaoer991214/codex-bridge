@@ -12,6 +12,8 @@ Execute targeted user-delegated tasks with Codex cleanly and without unnecessary
 - Eager tool: `codex_status`.
 - Lazy tools (invoked via `call_mcp_tool(ServerName="codex-bridge_codex", ToolName="<tool>", Arguments={...})`): `codex_plan`, `codex_run`, `codex_review`, `codex_poll`.
 - Duration constraints: always estimate and pass `max_duration_seconds` (and optional `max_idle_seconds`) on `codex_plan`, `codex_run`, and `codex_review`; `codex-bridge` enforces the hard watchdog timeout on all calls and injects an ~80% soft time-budget directive on `codex_plan`, `codex_run`, and prompt-bearing `codex_review` (prompt-less native reviews receive the hard watchdog only).
+- Duration tiers: small review / quick Q&A (≤5 files) `max_duration_seconds=180..300`, `max_idle_seconds=120..180`; medium plan / single-module edit `300..600` / `180..300`; heavy architecture / multi-file refactor `600..1200` / `300..420`.
+- On `timed_out: true`, report partial `summary`, `changed_files`, and `session_id`, and offer resume via `codex_run(session_id=...)` or a narrower scope.
 
 ## Step 1: Workspace & Readiness Check
 
