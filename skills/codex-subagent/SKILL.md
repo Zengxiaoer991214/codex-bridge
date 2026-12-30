@@ -32,7 +32,7 @@ Choose the leanest tool that matches the user's request:
 ### B. Bounded Edit, Script, or Direct Task -> `codex_run`
 - Translate the user's request into a crisp brief (Goal, `cwd` & target paths, constraints, acceptance check) and call `codex_run`:
   - `prompt` (required), `cwd` (required)
-  - `sandbox`: `"workspace-write"` (default) or `"read-only"` (never `"danger-full-access"` unless `CODEX_BRIDGE_ALLOW_DANGER_SANDBOX=1` is set and the user explicitly requested it)
+  - `sandbox`: `"workspace-write"` (default) or `"read-only"` (defaults to `CODEX_BRIDGE_DEFAULT_SANDBOX`; do not escalate beyond the configured default unless the user explicitly asks)
   - Optional: `model`, `reasoning_effort`, `images`, `async_mode` (`false` by default), `wait_seconds` (`0..600`, default `120`)
 - **Safety Brake:** If a direct edit request is genuinely destructive, ambiguous in risky ways, or unexpectedly spans many files, switch to `codex_plan` first (or ask 1 crisp question) instead of mutating blindly.
 

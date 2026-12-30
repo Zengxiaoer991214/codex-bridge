@@ -80,7 +80,7 @@ Translate `summary` into clear, structured language for the user (never dump raw
    - `prompt`: confirm plan approval, include any user adjustments, and tell Codex to implement and run verification checks
    - `cwd`: same absolute workspace path
    - `session_id`: `session_id` captured from `codex_plan`
-   - `sandbox`: `"workspace-write"` (never `"danger-full-access"` unless `CODEX_BRIDGE_ALLOW_DANGER_SANDBOX=1` is active and explicitly requested)
+   - `sandbox`: `"workspace-write"` (defaults to `CODEX_BRIDGE_DEFAULT_SANDBOX`; do not escalate beyond the configured default unless the user explicitly asks)
    - Optional: `model`, `reasoning_effort`, `images`, `async_mode` (`false` by default), `wait_seconds` (`0..600`, default `120`)
 2. **If `status == "running"`:** Poll `codex_poll` via `call_mcp_tool` with `task_id` until `status` is `"completed"`, `"failed"`, or `"error"`.
 3. **Resume Failure Fallback (`resume_failed: true`):**
